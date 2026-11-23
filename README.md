@@ -4,6 +4,22 @@
 
 ## 실행
 
+### 1. `.env` 파일 만들기
+
+`.env` 는 git에 올라가지 않으므로(`.gitignore`), 처음 받았다면 프로젝트 루트(`app.js` 와 같은 위치)에 직접 만들어야 합니다.
+
+```env
+PORT=3000
+SECRET=아무도_모르는_긴_문자열
+```
+
+| 변수 | 설명 | 없을 때 기본값 |
+|------|------|----------------|
+| `PORT` | 서버가 열리는 포트 | `3000` |
+| `SECRET` | 세션 쿠키를 서명하는 비밀키 | `money-plan-secret` (실제 운영에서는 꼭 바꾸세요) |
+
+### 2. 설치와 실행
+
 ```bash
 npm install
 npm run db:create   # money_plan, money_plan_test 데이터베이스 생성 (최초 1회)
@@ -11,7 +27,6 @@ npm start           # http://localhost:3000
 ```
 
 - DB 접속 정보: `config/config.json` (`development`는 실행용, `test`는 테스트용)
-- 포트와 세션 비밀키: `.env` 의 `PORT`, `SECRET`
 - 테이블은 서버를 시작할 때 자동으로 만들어집니다.
 
 | 주소 | 내용 |
