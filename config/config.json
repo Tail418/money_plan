@@ -1,16 +1,16 @@
 {
   "development": {
     "username": "root",
-    "password": "REMOVED_PASSWORD",
-    "database": "money_plan",
+    "password": "1234",
+    "database": "sample",
     "host": "127.0.0.1",
     "dialect": "mysql",
     "logging": false
   },
   "test": {
     "username": "root",
-    "password": "REMOVED_PASSWORD",
-    "database": "money_plan_test",
+    "password": "1234",
+    "database": "sample",
     "host": "127.0.0.1",
     "dialect": "mysql",
     "logging": false
