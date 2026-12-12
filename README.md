@@ -6,11 +6,17 @@
 
 ### 1. `.env` 파일 만들기
 
-`.env` 는 git에 올라가지 않으므로(`.gitignore`), 처음 받았다면 프로젝트 루트(`app.js` 와 같은 위치)에 직접 만들어야 합니다.
+`.env` 는 비밀 값이 들어 있어 git에 올라가지 않습니다(`.gitignore`). 처음 받았다면 저장소에 있는 견본 `.env.example` 을 복사해서 만드세요.
+
+```bash
+cp .env.example .env
+# SECRET 에 넣을 랜덤 값 만들기
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
 
 ```env
 PORT=3000
-SECRET=아무도_모르는_긴_문자열
+SECRET=위에서_나온_랜덤_문자열
 ```
 
 | 변수 | 설명 | 없을 때 기본값 |
@@ -27,7 +33,17 @@ npm start           # http://localhost:3000
 ```
 
 - DB 접속 정보: `config/config.json` (`development`는 실행용, `test`는 테스트용)
+  - 저장소에 들어 있는 `username` / `password` 는 예시 값입니다. 내 MySQL 계정에 맞게 바꿔서 쓰고, **실제 비밀번호를 넣은 채로 커밋하지 마세요.**
 - 테이블은 서버를 시작할 때 자동으로 만들어집니다.
+
+### GitHub에 올리지 않는 것
+
+| 파일 | 이유 |
+|------|------|
+| `.env` | 세션 비밀키(`SECRET`). 대신 `.env.example` 을 올립니다 |
+| `node_modules/` | `npm install` 로 다시 받을 수 있음 |
+| `cookie.txt` | 아래 curl 예제로 만든 로그인 쿠키. 이 파일만 있으면 그 계정으로 로그인한 것과 같음 |
+| `.DS_Store`, 로그, `coverage/` 등 | 개인 환경에서 생기는 파일 |
 
 | 주소 | 내용 |
 |------|------|

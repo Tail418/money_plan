@@ -1,3 +1,27 @@
-node_modules
+# 의존성 (npm install 로 다시 받을 수 있음)
+node_modules/
+
+# 환경 변수 / 비밀 값 (.env.example 만 올린다)
 .env
+.env.*
+!.env.example
+
+# curl 예제로 만든 로그인 쿠키 (세션이 그대로 들어 있음)
+cookie.txt
+*.cookie
+
+# 로그 / 테스트 결과물
+logs/
+*.log
+npm-debug.log*
+coverage/
+.nyc_output/
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# OS / 에디터
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
