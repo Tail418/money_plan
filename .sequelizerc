@@ -1,4 +1,0 @@
-const path = require('path');
-
-// sequelize-cli(npm run db:create)가 config.json 대신 config.js 를 읽도록 한다.
-module.exports = { config: path.resolve('config', 'config.js') };

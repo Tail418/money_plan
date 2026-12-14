@@ -5,8 +5,7 @@
   "main": "app.js",
   "scripts": {
     "start": "nodemon app.js",
-    "postinstall": "node scripts/setup.js",
-    "db:create": "sequelize db:create && cross-env NODE_ENV=test sequelize db:create",
+    "db:create": "npx sequelize db:create && NODE_ENV=test npx sequelize db:create",
     "test": "npx mocha --exit",
     "test-auth": "npx mocha --exit test/auth.js",
     "test-transactions": "npx mocha --exit test/transactions.js",
@@ -31,7 +30,6 @@
   },
   "devDependencies": {
     "chai": "^4.2.0",
-    "cross-env": "^10.1.0",
     "mocha": "^8.2.1",
     "nodemon": "^2.0.6",
     "supertest": "^6.0.1"
