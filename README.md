@@ -4,43 +4,52 @@
 
 ## 실행
 
-### 1. `.env` 파일 만들기
-
-`.env` 는 비밀 값이 들어 있어 git에 올라가지 않습니다(`.gitignore`). 처음 받았다면 저장소에 있는 견본 `.env.example` 을 복사해서 만드세요.
+처음 받은 사람은 아래 순서대로 하면 됩니다. 필요한 것은 **Node.js**와 **MySQL**(켜져 있어야 함)입니다.
 
 ```bash
-cp .env.example .env
-# SECRET 에 넣을 랜덤 값 만들기
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+git clone https://github.com/Tail418/money_plan.git
+cd money_plan
+npm install          # 설치가 끝나면 .env 파일이 자동으로 만들어집니다
 ```
 
-```env
-PORT=3000
-SECRET=위에서_나온_랜덤_문자열
+1. `.env` 를 열어 `DB_PASSWORD` 를 **내 MySQL 비밀번호**로 고칩니다. (MySQL 계정이 root 가 아니면 `DB_USER` 도)
+2. 데이터베이스를 만들고 서버를 켭니다.
+
+```bash
+npm run db:create    # 실행용(sample)과 테스트용(sample_test) DB 생성. 최초 1회
+npm start            # http://localhost:3000
 ```
+
+테이블은 서버를 시작할 때 자동으로 만들어지므로 따로 만들 필요가 없습니다.
+
+### `.env` 설정
+
+`.env` 는 비밀 값이 들어 있어 git에 올라가지 않습니다(`.gitignore`). 대신 견본인 `.env.example` 이 올라가 있고, `npm install` 이 이것을 복사해서 `.env` 를 만들며 `SECRET` 은 사람마다 다른 랜덤 값으로 채워 줍니다. 이미 `.env` 가 있으면 건드리지 않습니다. (자동으로 안 만들어졌다면 `cp .env.example .env`)
 
 | 변수 | 설명 | 없을 때 기본값 |
 |------|------|----------------|
 | `PORT` | 서버가 열리는 포트 | `3000` |
 | `SECRET` | 세션 쿠키를 서명하는 비밀키 | `money-plan-secret` (실제 운영에서는 꼭 바꾸세요) |
+| `DB_HOST`, `DB_PORT` | MySQL 주소 | `127.0.0.1`, `3306` |
+| `DB_USER`, `DB_PASSWORD` | MySQL 계정 | `root`, (빈 값) |
+| `DB_NAME` | 실행용 DB 이름 | `sample` |
+| `DB_TEST_NAME` | 테스트용 DB 이름. **`DB_NAME` 과 달라야 합니다** (테스트가 테이블을 매번 새로 만들어서, 같으면 내 데이터가 지워집니다) | `sample_test` |
 
-### 2. 설치와 실행
+DB 접속 정보는 `config/config.js` 가 `.env` 에서 읽어 오므로, 비밀번호를 코드에 적을 일이 없습니다.
 
-```bash
-npm install
-npm run db:create   # money_plan, money_plan_test 데이터베이스 생성 (최초 1회)
-npm start           # http://localhost:3000
-```
+### 안 될 때
 
-- DB 접속 정보: `config/config.json` (`development`는 실행용, `test`는 테스트용)
-  - 저장소에 들어 있는 `username` / `password` 는 예시 값입니다. 내 MySQL 계정에 맞게 바꿔서 쓰고, **실제 비밀번호를 넣은 채로 커밋하지 마세요.**
-- 테이블은 서버를 시작할 때 자동으로 만들어집니다.
+| 증상 | 원인 |
+|------|------|
+| `ECONNREFUSED 127.0.0.1:3306` | MySQL이 꺼져 있음. MySQL을 먼저 켜세요 |
+| `Access denied for user` | `.env` 의 `DB_USER` / `DB_PASSWORD` 가 내 MySQL 계정과 다름 |
+| `Unknown database` | `npm run db:create` 를 아직 안 함 |
 
 ### GitHub에 올리지 않는 것
 
 | 파일 | 이유 |
 |------|------|
-| `.env` | 세션 비밀키(`SECRET`). 대신 `.env.example` 을 올립니다 |
+| `.env` | 세션 비밀키(`SECRET`)와 DB 비밀번호. 대신 `.env.example` 을 올립니다 |
 | `node_modules/` | `npm install` 로 다시 받을 수 있음 |
 | `cookie.txt` | 아래 curl 예제로 만든 로그인 쿠키. 이 파일만 있으면 그 계정으로 로그인한 것과 같음 |
 | `.DS_Store`, 로그, `coverage/` 등 | 개인 환경에서 생기는 파일 |
@@ -252,7 +261,7 @@ curl -b cookie.txt 'localhost:3000/stats/monthly?month=2026-11'
 
 ```
 app.js            서버 설정, 라우터 연결, 에러 처리
-config/           DB 접속 정보
+config/           DB 접속 설정 (값은 .env 에서 읽음)
 models/           User, Category, Account, Transaction, Budget
 passport/         로그인 전략 (아이디 + 비밀번호)
 routes/           라우터 6개 + 공통 함수(helpers.js)
